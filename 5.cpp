@@ -2,9 +2,9 @@
 using namespace std;
 
 typedef long long ll;
-const ll mod=1e9+7;
+const ll mod=998244353;
 
-ll pre[200010],inpre[200010];
+ll pre[1000010],inpre[1000010];
 
 ll qpow(ll a,ll b){
 	ll c=1;
@@ -18,14 +18,23 @@ ll qpow(ll a,ll b){
 
 ll C(int a,int b){return pre[a]*inpre[a-b]%mod*inpre[b]%mod;}
 
-int n;
+ll pv[1000010];
+
+int n,k;
 
 int main(){
 	pre[0]=1;
-	for(int i=1;i<=int(2e5);i++) pre[i]=pre[i-1]*i%mod;
-	for(int i=0;i<=int(2e5);i++) inpre[i]=qpow(pre[i],mod-2);
-	scanf("%d",&n);
-	printf("%lld\n",(C(2*n,n)-C(2*n,n+1)+mod)%mod);
+	for(int i=1;i<=1e6;i++) pre[i]=pre[i-1]*i%mod;
+	for(int i=0;i<=1e6;i++) inpre[i]=qpow(pre[i],mod-2);
+	scanf("%d%d",&n,&k);
+	for(int i=0;i<=1e6;i++) pv[i]=qpow(i,n);
+	k=n-k;
+	ll ans=0;
+	for(int i=0;i<=k;i++){
+		int p=((k-i)&1)?-1:1;
+		ans=(ans+pv[i]*inpre[i]%mod*inpre[k-i]%mod*p+mod)%mod;
+	}
+	printf("%lld\n",ans);
 	
 	return 0;
 }
