@@ -1,3 +1,7 @@
 /.cph
-/1.exe
-/2.exe
+*.exe
+*.in
+*.out
+*.ans
+competition/
+.vscode/
